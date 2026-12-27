@@ -210,7 +210,7 @@ export function buildOps(config, registry, manager, sessions, presets) {
   // Update the agent CLIs inside a running env's workspace container. They are
   // installed unpinned at image build time and then frozen by the layer cache,
   // so an env can lag the newest models for weeks (Opus 5.5 needs Claude Code
-  // >= 2.1.280; the whole fleet was on 2.1.278). Runs as root because the npm
+  // >= 2.1.280, Opus 5.6 >= 2.1.354; the whole fleet was on 2.1.278). Runs as root because the npm
   // global prefix (/usr/local) is root-owned in the image. The update lands in
   // the container's writable layer: it survives stop/start (same container) but
   // NOT an image rebuild (reset, warm-pool rebuild, duplicate) — those pick up
