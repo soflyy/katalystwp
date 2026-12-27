@@ -119,7 +119,7 @@ function EnvRow({ env, onAction, onTag }) {
           : html`
             ${up && html`<button class="lnk" onClick=${() => onAction('session', env)}>+ session</button>`}
             ${up && html`<button class="lnk" onClick=${() => onAction('stop', env)}>stop</button>`}
-            ${up && html`<button class="lnk" title="Update the Claude Code / Codex / OpenCode CLIs inside this env (npm -g @latest). Needed for new models like Opus 5.5." onClick=${() => onAction('update-agents', env)}>update agents</button>`}
+            ${up && html`<button class="lnk" title="Update the Claude Code / Codex / OpenCode CLIs inside this env (npm -g @latest). Needed for new models like Opus 5.6." onClick=${() => onAction('update-agents', env)}>update agents</button>`}
             ${env.status === 'stopped' && html`<button class="lnk" onClick=${() => onAction('start', env)}>start</button>`}
             ${env.status === 'failed' && html`<button class="lnk" title=${env.initialPrompt && !env.initialPromptFiredAt ? 'Start the containers and fire the saved first prompt' : 'Start the containers again'} onClick=${() => onAction('start', env)}>retry</button>`}
             ${(up || env.status === 'stopped') && html`<button class="lnk" title="Clone this environment (full data copy on a new port)" onClick=${() => onAction('duplicate', env)}>duplicate</button>`}
@@ -572,7 +572,9 @@ const MODELS = {
     { id: 'claude-fable-5-1', label: 'Fable 5.1' },
     { id: 'claude-fable-5-1@max', label: 'Fable 5.1 @max (hardest problems)' },
     { id: 'claude-fable-5', label: 'Fable 5' },
-    { id: 'claude-opus-5-5', label: 'Opus 5.5 (needs Claude Code ≥ 2.1.280 — "update agents")' },
+    { id: 'claude-opus-5-6', label: 'Opus 5.6 (needs Claude Code ≥ 2.1.354 — "update agents")' },
+    { id: 'claude-opus-5-6@low', label: 'Opus 5.6 @low (quick tasks)' },
+    { id: 'claude-opus-5-5', label: 'Opus 5.5 (needs Claude Code ≥ 2.1.280)' },
     { id: 'claude-opus-5-5@low', label: 'Opus 5.5 @low (quick tasks)' },
     { id: 'opus', label: 'Opus (latest this env supports)' },
     { id: 'opus@low', label: 'Opus @low (quick tasks)' },

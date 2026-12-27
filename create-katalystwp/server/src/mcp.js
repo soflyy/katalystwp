@@ -36,7 +36,7 @@ export function buildMcpRoutes(config, registry, manager, sessions, presets, set
   // Built from live config so the docs can never disagree with the default.
   const MODEL_ARG = str(
     `Model for the session (optional). Omit for the server default — "${config.claudeDefaultModel}", which Claude Code resolves to the latest Opus. ` +
-    'Accepts any Claude Code model alias or id (e.g. opus, sonnet, haiku, claude-opus-5-5, claude-fable-5-1, claude-fable-5). Newer models need a recent Claude Code in the env (Opus 5.5 needs >= 2.1.280) — on a "does not support this model" error, call update_agents first. ' +
+    'Accepts any Claude Code model alias or id (e.g. opus, sonnet, haiku, claude-opus-5-6, claude-opus-5-5, claude-fable-5-1, claude-fable-5). Newer models need a recent Claude Code in the env (Opus 5.6 needs >= 2.1.354, Opus 5.5 >= 2.1.280) — on a "does not support this model" error, call update_agents first. ' +
     'For claude and codex agents, append @low/@medium/@high/@xhigh/@max for reasoning effort (e.g. "opus@low", "gpt-6-astra@xhigh"; bare "@max" = default model at that effort). ' +
     'Fixed for the session\'s lifetime; codex/opencode agents have their own defaults.',
   );
